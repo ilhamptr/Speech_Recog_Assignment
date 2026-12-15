@@ -1,0 +1,10 @@
+.kiro/
+audio/
+data/
+env/
+models/
+scripts/
+voiceprints/
+*.pt
+*.ipynb
+.ipynb_checkpoints/
