@@ -7,4 +7,5 @@ scripts/
 voiceprints/
 *.pt
 *.ipynb
+!notebook/finetune.ipynb
 .ipynb_checkpoints/
