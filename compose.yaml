@@ -1,0 +1,31 @@
+services:
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./models:/app/models:ro
+      - voiceprints:/app/voiceprints
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/speakers', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 2m
+      retries: 6
+
+  gui:
+    build:
+      context: .
+      target: gui
+    environment:
+      WS_URL: ws://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  voiceprints:

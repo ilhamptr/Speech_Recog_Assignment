@@ -63,7 +63,26 @@ Pastikan `./models/whisper-small` berisi `config.json`, `model.bin`, `tokenizer.
 
 Ukuran Whisper lain (`base`, `medium`, `large-v3`) tersedia di `Systran/faster-whisper-<ukuran>`. Arahkan `WHISPER_DIR` ke foldernya.
 
-## Menjalankan
+## Menjalankan dengan Docker Compose (CPU)
+
+Siapkan Docker Compose v2 dan unduh kedua model sesuai langkah di atas.
+Untuk Docker, instalasi dependensi aplikasi di komputer lokal bisa dilewati.
+Pastikan folder `models/community-1/` dan `models/whisper-small/` sudah terisi.
+Jalankan dari root proyek:
+
+```bash
+docker compose up --build
+```
+
+Buka [GUI Streamlit](http://localhost:8501) setelah [API](http://localhost:8000/speakers)
+siap. Biarkan URL WebSocket di GUI tetap `ws://api:8000` karena Streamlit
+menghubungi API dari dalam jaringan Docker.
+
+Container membaca model lokal dalam mode baca saja. Data pendaftaran suara
+tersimpan di volume Docker `voiceprints`, terpisah dari folder lokal `voiceprints/`.
+Gunakan `docker compose down` untuk menghentikan aplikasi tanpa menghapus volume.
+
+## Menjalankan tanpa Docker
 
 Server (dari folder `application/`):
 
